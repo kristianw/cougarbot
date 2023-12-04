@@ -17,4 +17,5 @@ export const localConfig: Config = {
 	signalEndpoint: process.env.SIGNAL_ENDPOINT ?? '',
 	signalSourceNumber: process.env.SIGNAL_SOURCE_NUMBER ?? '',
 	signalGroupId: process.env.SIGNAL_GROUP_ID ?? '',
+	playerList: process.env.PLAYER_LIST?.split(',') ?? [],
 };

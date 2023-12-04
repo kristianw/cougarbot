@@ -1,5 +1,5 @@
 import { PlayHqService } from './playhq';
-import { sampleFixture, sampleFixture2 } from './sample-data';
+import { sampleFixture, sampleFixture2 } from '../test/__stubs__/playhq';
 
 describe('PlayHQ Service', () => {
 	const playHqService = new PlayHqService();

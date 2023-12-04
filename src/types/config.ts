@@ -10,4 +10,5 @@ export type Config = {
 	signalEndpoint: string;
 	signalSourceNumber: string;
 	signalGroupId: string;
-}
+	playerList: string[];
+};
