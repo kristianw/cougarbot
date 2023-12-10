@@ -3,15 +3,15 @@ import {
 	type GameSummary,
 	type Player,
 } from '../../types/basketball';
-import { PlayHqService } from '../../playhq-service/playhq';
+import { PlayHqService } from '../../playhq-service/playhq.service';
 import { getNextDayOfWeek } from '../utils/utils';
-import { findPlayers } from '../db/queries/playerRepository';
-import { getNextGame } from '../db/queries/gameRepository';
+import { findPlayers } from '../db/queries/player-repository';
+import { getNextGame } from '../db/queries/game-repository';
 import {
 	getPaymentIndex,
 	updatePayment,
-} from '../db/queries/paymentRepository';
-import { type Game } from '../db/interfaces';
+} from '../db/queries/payment-repository';
+import { type Game } from '../db/schema';
 
 export class CougarBot {
 	private readonly playhq: PlayHqService;
@@ -152,11 +152,15 @@ export class CougarBot {
 	}
 
 	createGameMessage(game: Game): string {
-		return `Upcoming game:\n\n
-		Date: ${game.date.toDateString()}
-		Game: ${game.homeTeam} vs ${game.awayTeam}
-		Location: ${game.location} - Court ${game.courtNumber}
-		Paying: ${game.whoIsPaying}\n\n
-		Sent via CougarBot v2.1`;
+		return (
+			`Upcoming game:\n` +
+			`\n` +
+			`Date: ${game.date.toDateString()}\n` +
+			`Game: ${game.homeTeam} vs ${game.awayTeam}\n` +
+			`Location: ${game.location} - Court ${game.courtNumber}\n` +
+			`Paying: ${game.whoIsPaying}\n` +
+			`\n` +
+			`Sent via CougarBot v2.1`
+		);
 	}
 }

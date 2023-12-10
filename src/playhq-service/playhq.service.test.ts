@@ -1,4 +1,4 @@
-import { PlayHqService } from './playhq';
+import { PlayHqService } from './playhq.service';
 import { sampleFixture, sampleFixture2 } from '../test/__stubs__/playhq';
 
 describe('PlayHQ Service', () => {

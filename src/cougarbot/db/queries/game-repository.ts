@@ -1,5 +1,5 @@
 import { db } from '../database';
-import { type Game, type GameUpdate, type NewGame } from '../interfaces';
+import { type Game, type GameUpdate, type NewGame } from '../schema';
 import { sql } from 'kysely';
 
 export async function findGames(): Promise<Game[]> {

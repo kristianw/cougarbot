@@ -1,4 +1,4 @@
-import { Database } from './interfaces';
+import { Database } from './schema';
 import { Pool } from 'pg';
 import { Kysely, PostgresDialect } from 'kysely';
 import { config } from '../../config/local.config';

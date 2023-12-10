@@ -1,4 +1,4 @@
-import { CougarBot } from './service';
+import { CougarBot } from './cougarbot.service';
 
 describe('CougarBot_class', () => {
 	// Tests that the getNextGame method of the CougarBot class returns true

@@ -1,7 +1,7 @@
-import { JsonDataService } from '../cougarbot/utils/jsonWriter';
-import { PlayHqService } from './playhq';
+import { JsonDataService } from '../cougarbot/utils/json-writer';
+import { PlayHqService } from './playhq.service';
 import { sampleFixture2 } from '../test/__stubs__/playhq';
-import { createGame } from '../cougarbot/db/queries/gameRepository';
+import { createGame } from '../cougarbot/db/queries/game-repository';
 import { config } from '../config/local.config';
 
 export const retrieveTeamFixture = async (): Promise<void> => {

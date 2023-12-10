@@ -1,9 +1,9 @@
 import { Kysely, sql } from 'kysely';
-import { createPlayer } from './queries/playerRepository';
-import { createPayment } from './queries/paymentRepository';
+import { createPlayer } from './queries/player-repository';
+import { createPayment } from './queries/payment-repository';
 import { db } from './database';
 import { config } from '../../config/local.config';
-import { Players } from './interfaces';
+import { Players } from './schema';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export const up = async (db: Kysely<any>): Promise<void> => {
@@ -43,7 +43,6 @@ export const up = async (db: Kysely<any>): Promise<void> => {
 		.addColumn('homeTeam', 'varchar', (cb) => cb.notNull())
 		.addColumn('awayTeam', 'varchar', (cb) => cb.notNull())
 		.addColumn('location', 'varchar', (cb) => cb.notNull())
-		.addColumn('gameTime', 'timestamp', (cb) => cb.notNull())
 		.addColumn('courtNumber', 'integer', (cb) => cb.notNull())
 		.addColumn('whoIsPaying', 'integer', (cb) => cb.notNull())
 		.addColumn('createdAt', 'timestamp', (cb) =>

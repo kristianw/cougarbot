@@ -71,7 +71,6 @@ export class PlayHqService {
 						element.fixture.games[0].date +
 						'T' +
 						element.fixture.games[0].allocation?.time,
-					gameTime: element.fixture.games[0].allocation.time,
 					homeTeam: element.fixture.games[0].home.name,
 					awayTeam: element.fixture.games[0].away.name,
 					location:
@@ -93,7 +92,6 @@ export class PlayHqService {
 				const upcomingBye: BasketballGame = {
 					round: element.name,
 					date: element.provisionalDate,
-					gameTime: '',
 					homeTeam: 'Cougars',
 					awayTeam: 'Bye',
 					location: '',

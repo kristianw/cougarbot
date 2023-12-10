@@ -1,6 +1,6 @@
 import express, { Express, Request, Response } from 'express';
-import { CougarBot } from '../service/service';
-import { config } from './../../config/local.config';
+import { CougarBot } from '../service/cougarbot.service';
+import { config } from '../../config/local.config';
 import { SignalService } from '../../signal/signal.service';
 
 const app: Express = express();
