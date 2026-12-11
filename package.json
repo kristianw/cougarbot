@@ -1,7 +1,7 @@
 {
   "name": "cougarbot",
   "version": "1.0.0",
-  "description": "An application that handles all basketball related sotware for the Cougars Basketball Team",
+  "description": "An application that handles all basketball related software for the Cougars Basketball Team",
   "main": "index.js",
   "scripts": {
     "build": "npx tsc",

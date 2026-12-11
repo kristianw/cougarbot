@@ -17,6 +17,16 @@ export async function getNextGame(gameDate: Date): Promise<Game> {
 		.executeTakeFirstOrThrow();
 }
 
+export async function getPreviousGames(
+	upcomingGameDate: Date,
+): Promise<Game[]> {
+	return await db
+		.selectFrom('game')
+		.selectAll()
+		.where(sql`DATE(date) < ${upcomingGameDate}`)
+		.execute();
+}
+
 export async function createGame(game: NewGame): Promise<Game> {
 	return await db
 		.insertInto('game')

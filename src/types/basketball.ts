@@ -24,6 +24,7 @@ export type BasketballGame = {
 };
 
 export type Player = {
+	id: number;
 	playerName: string;
 	availableToPlay: boolean;
 };

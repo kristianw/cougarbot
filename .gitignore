@@ -132,3 +132,8 @@ src/signal/signal-cli/signal-cli-rest-api
 .idea
 .vscode
 build
+
+# Google OAuth secrets
+credentials.json
+token.json
+.DS_Store

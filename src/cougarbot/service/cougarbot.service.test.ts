@@ -1,58 +1,58 @@
+jest.mock('../db/database', () => ({ db: {} }));
+jest.mock('../db/queries/game-repository');
+
 import { CougarBot } from './cougarbot.service';
+import { PaymentRotationService } from './payment-rotation.service';
+import { getNextGame } from '../db/queries/game-repository';
+import { type Game, type Player } from '../db/schema';
 
-describe('CougarBot_class', () => {
-	// Tests that the getNextGame method of the CougarBot class returns true
-	it('test_getNextGameReturnsTrue', async () => {
-		const cougarBot = new CougarBot();
-		const result = await cougarBot.getNextGame();
-		expect(result).toBe(true);
-	});
+const game: Game = {
+	id: 7,
+	round: 3,
+	date: new Date('2024-01-10T19:00:00'),
+	homeTeam: 'Cougars',
+	awayTeam: 'Lions',
+	location: 'Stadium',
+	courtNumber: 2,
+	whoIsPaying: 0,
+	createdAt: new Date(),
+	updatedAt: new Date(),
+};
 
-	// Tests that sortArrayWithIntegerAtTop sorts players correctly
-	it('test_sortArrayWithIntegerAtTop', () => {
-		const cougarBot = new CougarBot();
-		const players = [
-			{
-				playerId: '1',
-				playerName: 'John',
-				availableToPlay: false,
-			},
-			{
-				playerId: '2',
-				playerName: 'Jane',
-				availableToPlay: true,
-			},
-			{
-				playerId: '3',
-				playerName: 'James',
-				availableToPlay: true,
-			},
-		];
-		const sortedPlayers = cougarBot['sortArrayWithIntegerAtTop'](
-			players,
-			1,
+const payer: Player = {
+	id: 4,
+	playerName: 'Jane',
+	availableToPlay: true,
+	createdAt: new Date(),
+	updatedAt: new Date(),
+};
+
+describe('CougarBot', () => {
+	it('returns the next game with its assigned payer', async () => {
+		jest.mocked(getNextGame).mockResolvedValue(game);
+		const rotation = { assignPayer: jest.fn().mockResolvedValue(payer) };
+		const bot = new CougarBot(
+			rotation as unknown as PaymentRotationService,
 		);
-		expect(sortedPlayers[0].playerName).toBe('Jane');
-		expect(sortedPlayers[1].playerName).toBe('James');
-		expect(sortedPlayers[2].playerName).toBe('John');
+
+		const result = await bot.getNextGame();
+
+		expect(rotation.assignPayer).toHaveBeenCalledWith(game);
+		expect(result).toEqual({ game, payer });
 	});
 
-	describe('getNextGame', () => {
-		const cougarbot = new CougarBot();
-		it('should return true', async () => {
-			const result = await cougarbot.getNextGame();
-			expect(result).toBe(true);
-		});
+	it('names the payer in the game message', () => {
+		const message = new CougarBot().createGameMessage({ game, payer });
+		expect(message).toContain('Game: Cougars vs Lions');
+		expect(message).toContain('Location: Stadium - Court 2');
+		expect(message).toContain('Paying: Jane');
+	});
 
-		it('should return the next game', async () => {
-			const result = await cougarbot.getNextGame();
-			expect(result).toHaveProperty('round');
-			expect(result).toHaveProperty('date');
-			expect(result).toHaveProperty('gameTime');
-			expect(result).toHaveProperty('homeTeam');
-			expect(result).toHaveProperty('awayTeam');
-			expect(result).toHaveProperty('location');
-			expect(result).toHaveProperty('courtNumber');
+	it('shows TBC when no payer could be assigned', () => {
+		const message = new CougarBot().createGameMessage({
+			game,
+			payer: undefined,
 		});
+		expect(message).toContain('Paying: TBC');
 	});
 });

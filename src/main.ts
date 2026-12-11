@@ -10,8 +10,10 @@ export const getNextGameAndSendToTeam = async (): Promise<void> => {
 			config.signalSourceNumber,
 			config.signalGroupId,
 		);
-		const nextGame = await cougarBot.getNextGame();
-		const gameMessage = cougarBot.createGameMessage(nextGame);
+		await signalService.getMessages();
+
+		const upcomingGame = await cougarBot.getNextGame();
+		const gameMessage = cougarBot.createGameMessage(upcomingGame);
 		const result = await signalService.sendMessageToGroup(gameMessage);
 		console.log(`Sending Message - ${JSON.stringify(result)}`);
 		console.log(gameMessage);
