@@ -137,3 +137,4 @@ build
 credentials.json
 token.json
 .DS_Store
+.env.bak
